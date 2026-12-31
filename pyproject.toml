@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "locklens"
+version = "1.0.0"
+description = "Offline multi-ecosystem lockfile diff reviewer: npm, pnpm, PEP 751 pylock, Cargo and go.sum with 21 supply-chain rules and text/JSON/SARIF reports"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "llnzfr"}]
+keywords = ["lockfile", "diff", "supply-chain", "security", "npm", "pnpm", "cargo", "go", "pylock", "sarif", "offline", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+  "Environment :: Console",
+]
+
+[project.scripts]
+locklens = "locklens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

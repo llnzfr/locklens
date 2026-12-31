@@ -1,0 +1,39 @@
+name: locklens
+description: Offline lockfile diff review for npm, pnpm, pylock, Cargo and go.sum with 21 supply-chain rules, SARIF output and CI exit codes.
+inputs:
+  baseline:
+    description: Path to the baseline lockfile, relative to the workspace.
+    required: true
+  current:
+    description: Path to the current lockfile, relative to the workspace.
+    required: true
+  format:
+    description: Report format (sarif, json or text).
+    required: false
+    default: sarif
+  output:
+    description: Path for the report file.
+    required: false
+    default: locklens.sarif
+  fail-on:
+    description: Lowest severity that exits 1 (critical, high, medium, low or none).
+    required: false
+    default: high
+runs:
+  using: composite
+  steps:
+    - name: Install locklens
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+    - name: Diff
+      shell: bash
+      run: |
+        args=(diff "${{ inputs.baseline }}" "${{ inputs.current }}" --format "${{ inputs.format }}" --out "${{ inputs.output }}" --fail-on "${{ inputs.fail-on }}")
+        locklens "${args[@]}"
+    - name: Job summary
+      if: always()
+      shell: bash
+      run: |
+        if [ -f "${{ inputs.output }}" ] && [ "${{ inputs.format }}" = "text" ]; then
+          cat "${{ inputs.output }}" >> "$GITHUB_STEP_SUMMARY"
+        fi
