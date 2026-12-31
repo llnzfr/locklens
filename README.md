@@ -6,7 +6,7 @@
 [![Release](https://img.shields.io/badge/release-v1.0.0-blue.svg)](https://github.com/llnzfr/locklens/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-212%20passing-brightgreen.svg)](tests)
+[![Tests](https://img.shields.io/badge/tests-213%20passing-brightgreen.svg)](tests)
 [![Rules](https://img.shields.io/badge/rules-21-0D9488.svg)](src/locklens/rules.py)
 
 **locklens** is an offline lockfile diff reviewer. It compares a baseline

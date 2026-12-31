@@ -18,6 +18,16 @@ from .rules import DEFINITIONS, ECOSYSTEMS, FAIL_ON_VALUES, RULES
 MAX_FILE_BYTES = 5 * 1024 * 1024
 
 
+def _configure_stdio() -> None:
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8")
+            except (OSError, ValueError):
+                pass
+
+
 class ScanError(ValueError):
     """Raised when an input lockfile cannot be read."""
 
@@ -173,6 +183,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _configure_stdio()
     parser = build_parser()
     args = parser.parse_args(argv)
     if not getattr(args, "command", None):

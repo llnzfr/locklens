@@ -17,4 +17,4 @@ First stable release.
 - Added text, JSON and SARIF 2.1.0 reports with stable 16-hex fingerprints.
 - Added `diff`, `rules` and `init` commands and exit codes 0/1/2.
 - Added composite GitHub Action, CI workflow for Python 3.11-3.14 on Linux and
-  Windows, bundled example lockfiles and 212 unit and CLI tests.
+  Windows, bundled example lockfiles and 213 unit and CLI tests.

@@ -22,9 +22,11 @@ sys.path.insert(0, str(ROOT / "tests"))
 from test_diff import build_lock, rec, run_diff  # noqa: E402
 
 
-def run_cli(*args, cwd=None):
+def run_cli(*args, cwd=None, env_extra=None):
     env = os.environ.copy()
     env["PYTHONPATH"] = str(SRC)
+    if env_extra:
+        env.update(env_extra)
     return subprocess.run(
         [sys.executable, "-m", "locklens", *args],
         capture_output=True,
@@ -417,6 +419,12 @@ class CliTests(unittest.TestCase):
             self.assertTrue((Path(tmp) / ".locklens.json").exists())
             self.assertEqual(run_cli("init", "--repo", tmp).returncode, 2)
             self.assertEqual(run_cli("init", "--repo", tmp, "--force").returncode, 0)
+
+    def test_utf8_output_with_legacy_console_encoding(self):
+        result = run_cli("rules", env_extra={"PYTHONIOENCODING": "cp1252"})
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("21 rules", result.stdout)
+        self.assertIn("—", result.stdout)
 
     def test_version_and_help(self):
         version = run_cli("--version")
